@@ -15,6 +15,7 @@ Files:
 - `README.md` — usage with copy-paste commands, royalty math reference,
   testing instructions, Asdale Dynamics, LLC credit.
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC.
+- `.gitignore` — excludes `__pycache__`, bytecode, egg-info.
 - `idea.md` — product decision record (VERDICT: BUILD).
 - `STATUS.md` — this file.
 

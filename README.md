@@ -1,22 +1,39 @@
 # KDP Royalty Forecast CLI
 
-A local-first Python CLI that forecasts Amazon KDP royalty income from
-ebook sales, Kindle Unlimited page reads, and print sales, then prints a
-projection sheet you can copy into a spreadsheet or print for planning.
+A friendly, local-first Python CLI that helps indie authors forecast their
+Amazon KDP royalty income — ebook sales, Kindle Unlimited page reads, and
+paperback sales — and print out a simple projection sheet.
 
 No API keys, no accounts, no network. Everything runs offline on your
-machine. The math encodes KDP's published royalty rules: the 35% / 70%
+computer. The math follows KDP's published royalty rules: the 35% / 70%
 ebook tiers, the per-page Kindle Unlimited rate, and the print royalty
 (list price minus printing cost, times 60%).
 
 Built by Dylan Asdale of **Asdale Dynamics, LLC** (Indiana, formed Oct
-2026) for the author of *The Massive AI Manual* and other indie authors
-who want to price their books with real numbers instead of guesswork.
+2026) — a registered nurse turned AI author — for the author of
+*The Massive AI Manual* and other indie authors who want to price their
+books with real numbers instead of guesswork. Plain English, step by
+step, no jargon.
+
+## What it does
+
+You tell the CLI your book's list price and your best guess at sales
+(e.g. 100 ebook units, 12,000 Kindle Unlimited pages read, 20 paperback
+copies), and it prints a projection sheet showing:
+
+- Your ebook royalty rate (35% or 70%, based on your price)
+- Your ebook royalty
+- Your Kindle Unlimited royalty
+- Your print cost per copy and print royalty
+- Your total projected royalty
+
+You can copy the sheet into a spreadsheet or print it for planning.
 
 ## Usage
 
+Run it directly with Python 3.8+. Nothing to install.
+
 ```bash
-# Run the forecast directly (Python 3.8+ required, no install needed):
 python3 kdp_royalty.py "The Massive AI Manual" \
   --price 9.99 \
   --ebook-units 100 \
@@ -25,7 +42,7 @@ python3 kdp_royalty.py "The Massive AI Manual" \
   --print-copies 20
 ```
 
-Output:
+Example output:
 
 ```
 KDP Royalty Projection Sheet
@@ -55,36 +72,40 @@ Print (paperback)
 Total projected royalty
 -----------------------
   $826.98
+
+Estimates in USD. KDP terms and KENP per-page rates change over time;
+verify against your KDP dashboard before making financial decisions.
 ```
 
-### Common flags
+### Command reference
 
-| Flag | Meaning | Default |
-|------|---------|---------|
-| `title` | Book title (positional, required) | — |
-| `--price` | List price in USD, required | — |
-| `--ebook-units` | Estimated ebook units sold | 0 |
-| `--pages-read` | Estimated KENP pages read (Kindle Unlimited) | 0 |
-| `--page-count` | Paperback page count (enables print forecast) | 0 |
-| `--print-copies` | Estimated print copies sold | 0 |
-| `--ebook-rate` | Override royalty rate: 0.35 or 0.70 | auto from price tier |
-| `--ku-rate` | Override KU per-page rate in USD | 0.0045 |
+| Flag | What it means | Default |
+|------|---------------|---------|
+| `"The Massive AI Manual"` | Your book's title (goes on the sheet) | required |
+| `--price 9.99` | List price in USD | required |
+| `--ebook-units 100` | Estimated ebook units sold | 0 |
+| `--pages-read 12000` | Estimated Kindle Unlimited pages read | 0 |
+| `--page-count 250` | Paperback page count (turns on print forecast) | 0 |
+| `--print-copies 20` | Estimated paperback copies sold | 0 |
+| `--ebook-rate 0.70` | Override ebook royalty rate: 0.35 or 0.70 | auto from price |
+| `--ku-rate 0.0045` | Override Kindle Unlimited per-page rate in USD | 0.0045 |
 
-Example: ebook-only forecast at the 35% tier with an overridden rate:
+Quick example: ebook-only forecast at the lower 35% royalty tier:
 
 ```bash
 python3 kdp_royalty.py "The Massive AI Manual" --price 0.99 --ebook-units 200 --ebook-rate 0.35
 ```
 
-## Royalty math
+## How the math works
 
-- **Ebook**: list price × units × rate. Rate is 70% for list prices
-  from $2.99 to $9.99 inclusive, otherwise 35% (per KDP's published
-  tiers). Delivery fees are not modeled.
-- **Kindle Unlimited**: pages read × per-page rate (default $0.0045;
-  KDP's actual per-page rate changes monthly).
-- **Print**: 60% × (list price − printing cost) × copies. Printing cost
-  is modeled as $0.85 fixed plus $0.012 per page (black-and-white
+- **Ebook**: list price × units sold × royalty rate. KDP pays 70% for list
+  prices from $2.99 to $9.99 (inclusive), and 35% otherwise. Delivery fees
+  are not modeled.
+- **Kindle Unlimited**: pages read × per-page rate. The default rate is
+  $0.0045 per page; KDP's actual per-page rate changes each month, so use
+  `--ku-rate` to match your dashboard.
+- **Print**: 60% × (list price − printing cost) × copies sold. Printing
+  cost is modeled as $0.85 fixed plus $0.012 per page (black-and-white
   standard interior, US marketplace).
 
 All figures are estimates in USD. Verify against your KDP dashboard
@@ -92,7 +113,8 @@ before making financial decisions.
 
 ## Testing
 
-Run the offline test suite (rate math and full forecast):
+Run the offline test suite, which checks the royalty-rate math and the
+full forecast:
 
 ```bash
 python3 -m pytest -q
@@ -103,4 +125,4 @@ python3 -m pytest -q
 MIT License. Copyright (c) 2026 Asdale Dynamics, LLC. See LICENSE.
 
 Credits: built by Dylan Asdale, Asdale Dynamics, LLC — beginner-friendly
-AI education, books, and practical author tools.
+AI education, books, guides, and practical author tools.
