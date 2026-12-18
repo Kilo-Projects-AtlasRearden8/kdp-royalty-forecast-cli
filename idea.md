@@ -1,0 +1,6 @@
+Problem: Self-published authors on Amazon KDP cannot easily forecast royalty income across Kindle Unlimited page reads, ebook sales, and print sales; for example, the author of "The Massive AI Manual" wants to know whether pricing at $4.99 vs $9.99 earns more after KDP's 35% vs 70% ebook tier switch, and how 12,000 KENP pages read translate into cash.
+Who: Indie authors and small presses publishing on Amazon KDP, especially beginner nonfiction authors like Dylan Asdale of Asdale Dynamics, LLC.
+Today: They estimate by hand with calculators or spreadsheets, mixing up KDP's ebook royalty tiers, per-page KU rates, and print costs, which leads to mispriced books and wrong income expectations.
+Alternatives: (1) KDP's own royalty calculator — covers one format at a time, isn't scriptable, and requires manual re-entry; (2) generic finance spreadsheets — don't encode KDP's tier boundaries or KENP-per-page math, so they silently produce wrong projections.
+Why this wins: A local CLI that encodes KDP royalty math (ebook tiers, KU per-page rate, print cost minus list price) and prints a single projection sheet, offline with no account keys, with tested rate math under an MIT license the LLC can publish or sell.
+VERDICT: BUILD
