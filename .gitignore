@@ -1,5 +1,10 @@
-__pycache__/
-*.py[cod]
 *.egg-info/
-.env
+*.py[cod]
+*.pyc
 .DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+dist/*.tmp
+node_modules/
